@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --theme-bg: #080b0a;
+  --theme-bg-secondary: #0d1210;
+  --theme-card: #111916;
+  --theme-surface: #17211c;
+  --theme-text: #f9fafb;
+  --theme-text-secondary: #a1ada5;
+  --theme-muted: #6b7a70;
+  --theme-border: #26352d;
+  --theme-accent-text: #34d399;
+  --theme-grid-line: rgba(38, 53, 45, 0.28);
+  --theme-card-shadow: 0 0 0 1px rgba(38, 53, 45, 0.9), 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --toastify-color-dark: #111916;
+  --toastify-text-color-dark: #f9fafb;
+}
+
+html.light {
+  color-scheme: light;
+  --theme-bg: #f5f8f6;
+  --theme-bg-secondary: #ebf2ee;
+  --theme-card: #ffffff;
+  --theme-surface: #edf4f0;
+  --theme-text: #0b1510;
+  --theme-text-secondary: #41544a;
+  --theme-muted: #687b70;
+  --theme-border: #d1dfd7;
+  --theme-accent-text: #059669;
+  --theme-grid-line: rgba(16, 185, 129, 0.11);
+  --theme-card-shadow: 0 1px 2px rgba(11, 21, 16, 0.04), 0 10px 26px -14px rgba(11, 21, 16, 0.14);
+}
+
+@theme inline {
+  --color-bg: var(--theme-bg);
+  --color-bg-secondary: var(--theme-bg-secondary);
+  --color-card: var(--theme-card);
+  --color-surface: var(--theme-surface);
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-accent: #34d399;
+  --color-accent-text: var(--theme-accent-text);
+  --color-text: var(--theme-text);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-muted: var(--theme-muted);
+  --color-border: var(--theme-border);
+  --color-dark: var(--theme-text);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --glow-subtle: rgba(16, 185, 129, 0.15);
+  --glow-strong: rgba(16, 185, 129, 0.3);
+  --toastify-color-success: #10b981;
+  --toastify-color-error: #ef4444;
+  --toastify-color-info: #059669;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-muted);
+}
+
+/* Grid backdrop & ambient radial textures */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.glow-card {
+  box-shadow: var(--theme-card-shadow);
+}
+
+.glow-card-hover:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.25),
+    0 0 28px -6px rgba(16, 185, 129, 0.22),
+    0 18px 40px -16px rgba(0, 0, 0, 0.25);
+}
+
+.glow-emerald-btn {
+  box-shadow:
+    0 0 24px -4px rgba(16, 185, 129, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glow-emerald-btn:hover {
+  box-shadow:
+    0 0 32px -2px rgba(16, 185, 129, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* YouTube player responsive */
+.yt-player {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  background: #050706;
+}
+
+.yt-player iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Toastify theme styling */
+.Toastify__toast {
+  background: var(--theme-card) !important;
+  color: var(--theme-text) !important;
+  border: 1px solid var(--theme-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Line clamp */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
